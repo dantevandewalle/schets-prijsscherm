@@ -88,12 +88,18 @@
   .voorw{font-size:14px;color:#ddd;line-height:1.4;margin:0}
   .voorw a{color:var(--y);text-decoration:none}
 
-  .bar{position:sticky;bottom:0;background:#111;border:1px solid var(--y);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 -10px 30px rgba(0,0,0,.6)}
+  .bar{position:sticky;bottom:10px;background:var(--y);color:var(--ink);border-radius:16px;padding:12px 12px 12px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.7),0 0 0 4px rgba(7,7,7,.9)}
   .bar .sum{flex:1;min-width:0}
   .bar .tot{font-weight:700;font-size:20px}
-  .bar .wat{font-size:12.5px;color:#bdbdbd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar .wat{font-size:12.5px;color:#3d3300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .pay{border:0;border-radius:12px;background:var(--y);color:var(--ink);font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;padding:0 16px;height:44px;cursor:pointer;white-space:nowrap}
-  .pay:disabled{background:#3a3a3a;color:#bbb;cursor:not-allowed;text-transform:none;letter-spacing:0;font-size:13px}
+  .bar .pay{background:#111;color:#fff;height:48px;padding:0 20px;font-size:15px}
+  .bar .pay::after{content:' \2192'}
+  .bar .pay.wacht{text-transform:none;letter-spacing:0;font-size:14px;padding:0 14px}
+  .bar .pay.wacht::after{content:' \2191'}
+  .card.pulse{animation:pulse 1.1s ease-out 2}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,197,24,.75)}100%{box-shadow:0 0 0 16px rgba(245,197,24,0)}}
+  @media (prefers-reduced-motion:reduce){.card.pulse{animation:none;outline:3px solid var(--y)}}
 
   /* huidige situatie */
   .anno{display:flex;gap:8px;align-items:flex-start;background:rgba(255,122,102,.12);border:1px solid var(--warn);color:#ffd9d2;border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.3;margin-top:10px}
@@ -158,7 +164,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" id="whenCard">
         <div class="sec" style="padding-top:18px">
           <p class="lbl">Wanneer wilt u worden opgehaald?</p>
           <div class="seg">
@@ -221,7 +227,7 @@
           <div class="tot">79,00 &euro;</div>
           <div class="wat" id="wat">Ophaaltijd nog niet gekozen</div>
         </div>
-        <button class="pay" id="pay" disabled>Kies eerst een ophaaltijd</button>
+        <button class="pay wacht" id="pay" type="button">Kies eerst een ophaaltijd</button>
       </div>
     </section>
 
@@ -332,11 +338,19 @@
     $('#wat').textContent = (tt || 'Ophaaltijd nog niet gekozen') + ' · ' + rest;
     $('#whenHint').hidden = !!state.when;
     var pay = $('#pay');
-    pay.disabled = !tt;
+    pay.classList.toggle('wacht', !tt);
     pay.textContent = tt ? 'Betalen' : 'Kies eerst een ophaaltijd';
   }
 
-  $('#pay').addEventListener('click', function(){ toast('Schets: hier gaat de klant naar betalen.'); });
+  $('#pay').addEventListener('click', function(){
+    if (!tijdTekst()) {
+      var c = $('#whenCard');
+      c.scrollIntoView({behavior:'smooth', block:'center'});
+      c.classList.remove('pulse'); void c.offsetWidth; c.classList.add('pulse');
+      return;
+    }
+    toast('Schets: hier gaat de klant naar betalen.');
+  });
   $('#payNu').addEventListener('click', function(){ toast('Nu: betaald voor zo snel mogelijk.'); });
   update();
 
