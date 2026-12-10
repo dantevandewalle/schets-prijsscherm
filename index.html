@@ -122,11 +122,12 @@
   <aside class="notes">
     <span class="tag">Schets · voorstel</span>
     <h1>Eén scherm na utc.nl: prijs én keuzes</h1>
-    <p>Wie op utc.nl op Bereken ritprijs klikt, komt nu op een scherm met alleen de prijs en Betalen. Dit voorstel zet alles op één scherm.</p>
+    <p>Wie op utc.nl op Bereken ritprijs klikt, komt nu op een scherm met de prijs, de ophaaltijd en Betalen. Dit voorstel zet alles op één scherm.</p>
     <ol>
       <li><b>Prijs meteen bovenaan,</b> zoals UTC wilde.</li>
-      <li><b>Ophaaltijd kiest de klant zelf:</b> 'Zo snel mogelijk' of 'Later'. Nu staat hij stil op zo snel mogelijk, dus wie voor later boekt, kan per ongeluk voor nu betalen.</li>
-      <li><b>Personen, bagage en notitie</b> op hetzelfde scherm aan te passen. Verandert de prijs daardoor, dan past hij zich direct aan.</li>
+      <li><b>Notitieveld direct onder de prijs.</b> Dat heet nu 'Boodschap' en staat alleen op het vorige scherm. Zo kan een klant bijvoorbeeld om een personenauto vragen.</li>
+      <li><b>Ophaaltijd kiest de klant zelf:</b> 'Zo snel mogelijk' of 'Later'. Nu staat hij vanzelf op zo snel mogelijk, dus wie dat niet ziet, kan per ongeluk voor nu betalen.</li>
+      <li><b>Personen en bagage</b> op hetzelfde scherm aan te passen. Verandert de prijs daardoor, dan past hij zich direct aan.</li>
       <li><b>Betalen</b> kan pas als de ophaaltijd gekozen is.</li>
     </ol>
     <p class="klein">Klik gerust rond: de knoppen werken, er wordt niets geboekt. Het tabblad 'Nu' laat zien hoe het scherm nu is.</p>
@@ -161,6 +162,8 @@
             <div class="check">Prijs wordt gecontroleerd&hellip;</div>
           </div>
           <div class="voordeel">Vaste prijs voordeel</div>
+          <p class="lbl" style="margin-top:18px">Notitie voor chauffeur en/of centrale</p>
+          <div class="field" style="align-items:flex-start"><textarea rows="2" placeholder="Bijvoorbeeld: graag een personenauto" aria-label="Notitie voor chauffeur en/of centrale"></textarea></div>
         </div>
       </div>
 
@@ -207,13 +210,6 @@
 
       <div class="card">
         <div class="sec" style="padding-top:18px">
-          <p class="lbl">Boodschap</p>
-          <div class="field" style="align-items:flex-start"><textarea rows="2" placeholder="Notitie voor chauffeur"></textarea></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="sec" style="padding-top:18px">
           <p class="lbl">Hoe kunnen wij u bereiken?</p>
           <div class="field" style="margin-bottom:10px"><input type="text" placeholder="Voor en achternaam" readonly tabindex="-1"></div>
           <div class="field" style="margin-bottom:10px"><input type="text" placeholder="Uw e-mailadres" readonly tabindex="-1"></div>
@@ -237,13 +233,16 @@
         <h2>Tarief</h2>
         <div class="sec">
           <p class="lbl">De prijs van uw rit</p>
+          <p class="sub" style="margin-top:0">Gewenste ophaaltijd</p>
+          <div class="field"><input type="text" placeholder="Zo snel mogelijk" aria-label="Gewenste ophaaltijd" readonly tabindex="-1"></div>
           <div class="price">
             <div class="was">168,32 &euro;</div>
             <div class="row"><span style="font-weight:700">Rit</span><span class="now" style="font-size:18px">79,00 &euro;</span></div>
-            <div class="meta">Vredenburg 40, Utrecht &rarr; Schiphol Airport &mdash; Schiphol Plaza<br>ma 7 dec 2026, 15:41<br>1 persoon &middot; 0 ruimbagage &middot; 0 handbagage</div>
+            <div class="meta">Vredenburg 40, Utrecht &rarr; Schiphol Airport &mdash; Schiphol Plaza<br>do 10 dec 2026, 12:16<br>1 persoon &middot; 0 ruimbagage &middot; 0 handbagage</div>
           </div>
-          <div class="anno"><b>1</b><span>De ophaaltijd staat stil op 'zo snel mogelijk'. Er is hier geen tijdkeuze.</span></div>
+          <div class="anno"><b>1</b><span>De ophaaltijd is te kiezen, maar staat vanzelf op 'zo snel mogelijk'.</span></div>
           <div class="anno"><b>2</b><span>Personen en bagage staan hier alleen als tekst. Aanpassen kan alleen via Terug.</span></div>
+          <div class="anno"><b>3</b><span>Het veld Boodschap ontbreekt hier. De klant kan niets doorgeven aan de chauffeur of centrale.</span></div>
           <div class="price" style="margin-top:14px"><div class="row"><span style="font-weight:700">TOTAAL</span><span class="now" style="font-size:18px">79,00 &euro;</span></div></div>
           <div class="voordeel">Vaste prijs voordeel</div>
           <p class="voorw" style="margin-top:12px">Door uw boeking te bevestigen, gaat u akkoord met onze <a href="#" onclick="return false">algemene voorwaarden</a>.</p>
@@ -252,7 +251,7 @@
           <div class="field" style="margin-bottom:10px"><input type="text" placeholder="Uw e-mailadres" readonly tabindex="-1"></div>
           <div class="field"><input type="text" placeholder="Telefoonnummer" readonly tabindex="-1"></div>
           <div class="btnrow"><button class="ghost" type="button">TERUG</button><button class="pay" type="button" id="payNu">BETALEN</button></div>
-          <div class="anno"><b>3</b><span>Zonder iets te veranderen kan de klant meteen betalen, ook als hij voor later wilde boeken.</span></div>
+          <div class="anno"><b>4</b><span>Wie de ophaaltijd over het hoofd ziet, betaalt voor zo snel mogelijk.</span></div>
         </div>
       </div>
     </section>
